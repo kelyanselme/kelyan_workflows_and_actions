@@ -5,6 +5,10 @@ inputs:
     sonar_instance_url:
         description: "The URL of the sonar instance to wake up"
         required: true
+    timeout_seconds:
+        description: "How long to wait for SonarQube to be UP"
+        required: false
+        default: "300"
 
 runs:
     using: composite
@@ -14,4 +18,5 @@ runs:
           shell: bash
           env:
               SONAR_INSTANCE_URL: ${{ inputs.sonar_instance_url }}
+              SONAR_WAKEUP_TIMEOUT: ${{ inputs.timeout_seconds }}
           run: ${{github.action_path}}/wakeup-sonar.sh
